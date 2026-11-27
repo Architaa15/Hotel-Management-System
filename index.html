@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Azure Hotel - Hotel Management System</title>
+  <!-- Link to our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVIGATION BAR ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Hotel logo / name -->
+      <a href="#" class="logo" data-nav="home">
+        <span class="logo-mark">GA</span>
+        <span class="logo-text">Grand <strong>Azure</strong></span>
+      </a>
+
+      <!-- Mobile menu button (hamburger) -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Navigation links -->
+      <nav class="main-nav" id="mainNav">
+        <a href="#" class="nav-link active" data-nav="home">Home</a>
+        <a href="#" class="nav-link" data-nav="rooms">Rooms</a>
+        <a href="#" class="nav-link" data-nav="booking">Book Now</a>
+        <a href="#" class="nav-link" data-nav="admin">Admin Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HOME PAGE ===================== -->
+    <section id="home" class="page active">
+      <!-- Hero banner -->
+      <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <p class="hero-tag">Luxury • Comfort • Hospitality</p>
+          <h1>Welcome to Grand Azure Hotel</h1>
+          <p class="hero-sub">
+            Experience world-class comfort in the heart of the city. Book your
+            perfect stay in just a few clicks.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-nav="booking">Book a Room</button>
+            <button class="btn btn-ghost" data-nav="rooms">Explore Rooms</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature highlights -->
+      <div class="container section">
+        <h2 class="section-title">Why Choose Us</h2>
+        <p class="section-sub">Everything you need for a memorable stay</p>
+
+        <div class="features">
+          <div class="feature-card">
+            <div class="feature-icon">🛏️</div>
+            <h3>Comfortable Rooms</h3>
+            <p>Elegantly designed rooms with modern amenities and premium bedding.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🍽️</div>
+            <h3>Fine Dining</h3>
+            <p>Enjoy delicious local and international cuisine at our in-house restaurant.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📶</div>
+            <h3>Free Wi-Fi</h3>
+            <p>High-speed internet access available in every room and common area.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🏊</div>
+            <h3>Pool &amp; Spa</h3>
+            <p>Relax and unwind at our rooftop swimming pool and wellness spa.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to action strip -->
+      <div class="cta-strip">
+        <div class="container cta-inner">
+          <div>
+            <h3>Ready to check in?</h3>
+            <p>Reserve your room today and get the best rates guaranteed.</p>
+          </div>
+          <button class="btn btn-light" data-nav="booking">Book Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ROOMS PAGE ===================== -->
+    <section id="rooms" class="page">
+      <div class="page-banner">
+        <div class="container">
+          <h1>Our Rooms &amp; Suites</h1>
+          <p>Choose the perfect room for your stay</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <!-- Room cards are generated dynamically by script.js -->
+        <div class="rooms-grid" id="roomsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== BOOKING PAGE ===================== -->
+    <section id="booking" class="page">
+      <div class="page-banner">
+        <div class="container">
+          <h1>Book Your Stay</h1>
+          <p>Fill in the form below to reserve your room</p>
+        </div>
+      </div>
+
+      <div class="container section booking-layout">
+
+        <!-- Booking form -->
+        <div class="card form-card" id="bookingFormCard">
+          <h2>Reservation Details</h2>
+          <form id="bookingForm" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerName">Full Name *</label>
+                <input type="text" id="customerName" placeholder="e.g. John Smith" required />
+                <small class="error-msg" id="err-name"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="customerEmail">Email Address *</label>
+                <input type="email" id="customerEmail" placeholder="e.g. john@example.com" required />
+                <small class="error-msg" id="err-email"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerPhone">Phone Number</label>
+                <input type="tel" id="customerPhone" placeholder="e.g. +1 555 123 4567" />
+                <small class="error-msg" id="err-phone"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="roomType">Room Type *</label>
+                <select id="roomType" required>
+                  <option value="">-- Select a room --</option>
+                  <!-- Options are filled dynamically by script.js -->
+                </select>
+                <small class="error-msg" id="err-room"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="checkIn">Check-in Date *</label>
+                <input type="date" id="checkIn" required />
+                <small class="error-msg" id="err-checkin"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="checkOut">Check-out Date *</label>
+                <input type="date" id="checkOut" required />
+                <small class="error-msg" id="err-checkout"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guests">Number of Guests *</label>
+                <input type="number" id="guests" min="1" max="10" value="1" required />
+                <small class="error-msg" id="err-guests"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="specialRequests">Special Requests</label>
+                <input type="text" id="specialRequests" placeholder="e.g. Non-smoking room" />
+              </div>
+            </div>
+
+            <!-- Live price summary -->
+            <div class="price-summary" id="priceSummary">
+              <span>Estimated Total</span>
+              <strong id="priceTotal">$0</strong>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+              <button type="button" class="btn btn-outline btn-block" id="resetFormBtn">Clear Form</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Booking summary sidebar -->
+        <aside class="card summary-card">
+          <h3>Booking Summary</h3>
+          <ul class="summary-list" id="summaryList">
+            <li><span>Room</span><strong id="sumRoom">—</strong></li>
+            <li><span>Price / night</span><strong id="sumPrice">$0</strong></li>
+            <li><span>Nights</span><strong id="sumNights">0</strong></li>
+            <li class="summary-total"><span>Total</span><strong id="sumTotal">$0</strong></li>
+          </ul>
+          <p class="summary-note">
+            Your details are stored safely in your browser (localStorage).
+          </p>
+        </aside>
+      </div>
+
+      <!-- ===== Booking confirmation message (hidden until a booking is made) ===== -->
+      <div class="container section confirmation-wrap">
+        <div class="card confirmation-card" id="confirmationCard">
+          <div class="confirm-icon">✅</div>
+          <h2>Booking Confirmed!</h2>
+          <p>Thank you, <strong id="confirmName">Guest</strong>. Your reservation is confirmed.</p>
+
+          <div class="confirm-details" id="confirmDetails"></div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" id="newBookingBtn">Make Another Booking</button>
+            <button class="btn btn-outline" data-nav="admin">View in Admin</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ADMIN DASHBOARD ===================== -->
+    <section id="admin" class="page">
+      <div class="page-banner">
+        <div class="container">
+          <h1>Admin Dashboard</h1>
+          <p>Manage all hotel bookings</p>
+        </div>
+      </div>
+
+      <div class="container section">
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Bookings</span>
+            <strong class="stat-value" id="statTotal">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Revenue</span>
+            <strong class="stat-value" id="statRevenue">$0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Guests Booked</span>
+            <strong class="stat-value" id="statGuests">0</strong>
+          </div>
+        </div>
+
+        <!-- Bookings table -->
+        <div class="card table-card">
+          <div class="table-header">
+            <h2>All Bookings</h2>
+            <div class="table-tools">
+              <input type="text" id="adminSearch" placeholder="Search by name, email or room..." />
+              <button class="btn btn-danger-outline" id="clearAllBtn">Clear All</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="bookings-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Guest</th>
+                  <th>Contact</th>
+                  <th>Room</th>
+                  <th>Check-in</th>
+                  <th>Check-out</th>
+                  <th>Guests</th>
+                  <th>Total</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody">
+                <!-- Rows are generated dynamically by script.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty state message -->
+          <p class="empty-state" id="emptyState">No bookings yet. Create one from the “Book Now” page.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h4>Grand Azure Hotel</h4>
+        <p>123 Ocean Drive, Seaside City</p>
+        <p>Phone: +1 555 000 1234</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#" data-nav="home">Home</a>
+        <a href="#" data-nav="rooms">Rooms</a>
+        <a href="#" data-nav="booking">Book Now</a>
+        <a href="#" data-nav="admin">Admin</a>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <p>Facebook • Instagram • Twitter</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Grand Azure Hotel. All rights reserved.</p>
+  </footer>
+
+  <!-- Toast notification (shows small pop-up messages) -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Link to our JavaScript file (placed at the end so the HTML loads first) -->
+  <script src="script.js"></script>
+</body>
+</html>

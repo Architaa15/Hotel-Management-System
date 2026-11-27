@@ -1,0 +1,970 @@
+/* =====================================================================
+   Grand Azure Hotel — Hotel Management System
+   style.css  |  All visual styling for the website
+   ---------------------------------------------------------------------
+   Sections:
+     1.  Variables & Reset
+     2.  Base / Typography
+     3.  Buttons
+     4.  Header & Navigation
+     5.  Hero Banner
+     6.  Page Sections & Banners
+     7.  Feature Cards
+     8.  CTA Strip
+     9.  Rooms Grid
+     10. Booking Form
+     11. Confirmation Card
+     12. Admin Dashboard (stats + table)
+     13. Footer
+     14. Toast Notification
+     15. Responsive (mobile) styles
+   ===================================================================== */
+
+
+/* ===================== 1. VARIABLES & RESET ===================== */
+:root {
+  --primary: #0f4c81;          /* deep ocean blue */
+  --primary-dark: #0a3459;
+  --accent: #e8b04b;           /* warm gold */
+  --accent-dark: #c9932f;
+  --text: #22303c;
+  --text-light: #6b7a8d;
+  --bg: #f5f7fa;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --danger: #d9534f;
+  --success: #2e9e6b;
+  --shadow-sm: 0 2px 8px rgba(15, 76, 129, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 76, 129, 0.12);
+  --shadow-lg: 0 16px 40px rgba(15, 76, 129, 0.18);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --transition: 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ===================== 2. BASE / TYPOGRAPHY ===================== */
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Generic vertical spacing for page sections */
+.section {
+  padding: 60px 0;
+}
+
+.section-title {
+  font-size: 2rem;
+  text-align: center;
+  color: var(--primary);
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--text-light);
+  margin-bottom: 40px;
+}
+
+/* Cards used across the site */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 28px;
+  border: 1px solid var(--border);
+}
+
+
+/* ===================== 3. BUTTONS ===================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+/* Primary solid button */
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Ghost button (transparent, used on hero) */
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+}
+.btn-ghost:hover {
+  background: var(--white);
+  color: var(--primary);
+}
+
+/* Light button (used on coloured strips) */
+.btn-light {
+  background: var(--white);
+  color: var(--primary);
+}
+.btn-light:hover {
+  background: var(--accent);
+  color: var(--primary-dark);
+}
+
+/* Outline button */
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-outline:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* Small danger outline button (admin clear-all) */
+.btn-danger-outline {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+  padding: 9px 18px;
+  font-size: 0.85rem;
+}
+.btn-danger-outline:hover {
+  background: var(--danger);
+  color: var(--white);
+}
+
+/* Full width button */
+.btn-block {
+  width: 100%;
+}
+
+
+/* ===================== 4. HEADER & NAVIGATION ===================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.logo-text strong {
+  color: var(--accent-dark);
+}
+
+.main-nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-link {
+  padding: 10px 16px;
+  border-radius: 50px;
+  font-weight: 500;
+  color: var(--text-light);
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--primary);
+  background: #eef4fa;
+}
+
+/* Active page link */
+.nav-link.active {
+  color: var(--white);
+  background: var(--primary);
+}
+
+/* Hamburger button (hidden on desktop) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--primary);
+  transition: var(--transition);
+}
+
+
+/* ===================== 5. HERO BANNER ===================== */
+.hero {
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  /* Background image of the hotel exterior */
+  background: url("/api/ide/v1/text_to_image?prompt=luxurious%20modern%20hotel%20building%20exterior%20at%20sunset%2C%20glass%20facade%2C%20palm%20trees%2C%20warm%20golden%20light%2C%20professional%20architectural%20photography&image_size=landscape_16_9")
+    center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(10, 52, 89, 0.85) 0%,
+    rgba(15, 76, 129, 0.65) 50%,
+    rgba(15, 76, 129, 0.35) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: var(--white);
+  max-width: 680px;
+}
+
+.hero-tag {
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin-bottom: 16px;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+
+/* ===================== 6. PAGE SECTIONS & BANNERS ===================== */
+/* Each "page" is hidden by default; script.js shows the active one */
+.page {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Coloured banner at the top of inner pages */
+.page-banner {
+  background: linear-gradient(120deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  padding: 56px 0;
+  text-align: center;
+}
+.page-banner h1 {
+  color: var(--white);
+  font-size: 2.2rem;
+}
+.page-banner p {
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 8px;
+}
+
+
+/* ===================== 7. FEATURE CARDS ===================== */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.feature-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px 24px;
+  text-align: center;
+  transition: var(--transition);
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+.feature-icon {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+.feature-card h3 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.feature-card p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+
+/* ===================== 8. CTA STRIP ===================== */
+.cta-strip {
+  background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+  color: var(--white);
+  padding: 46px 0;
+}
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.cta-inner h3 {
+  color: var(--white);
+  font-size: 1.5rem;
+}
+.cta-inner p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* ===================== 9. ROOMS GRID ===================== */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.room-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+.room-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.room-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+.room-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.room-card:hover .room-image img {
+  transform: scale(1.06);
+}
+
+/* Price badge floating on the image */
+.room-price {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: var(--accent);
+  color: var(--primary-dark);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.room-price span {
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+.room-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.room-body h3 {
+  color: var(--primary);
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+.room-body p {
+  color: var(--text-light);
+  font-size: 0.93rem;
+  margin-bottom: 16px;
+}
+
+/* Small amenity pills */
+.room-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.pill {
+  font-size: 0.75rem;
+  background: #eef4fa;
+  color: var(--primary);
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+.room-body .btn {
+  margin-top: auto;
+}
+
+
+/* ===================== 10. BOOKING FORM ===================== */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.form-card h2 {
+  color: var(--primary);
+  margin-bottom: 22px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 7px;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--white);
+  transition: var(--transition);
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+}
+
+/* Highlight invalid fields */
+.form-group input.invalid,
+.form-group select.invalid {
+  border-color: var(--danger);
+  background: #fdf3f3;
+}
+
+/* Small red error text under fields */
+.error-msg {
+  color: var(--danger);
+  font-size: 0.78rem;
+  min-height: 16px;
+  margin-top: 4px;
+}
+
+/* Price summary bar inside the form */
+.price-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #eef4fa;
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 8px 0 22px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.price-summary strong {
+  font-size: 1.5rem;
+  color: var(--primary-dark);
+}
+
+.form-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Sidebar summary card */
+.summary-card h3 {
+  color: var(--primary);
+  margin-bottom: 18px;
+}
+.summary-list {
+  list-style: none;
+}
+.summary-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.95rem;
+}
+.summary-list li span {
+  color: var(--text-light);
+}
+.summary-total {
+  border-bottom: none !important;
+  border-top: 2px solid var(--primary);
+  margin-top: 6px;
+  padding-top: 16px !important;
+}
+.summary-total strong {
+  color: var(--primary-dark);
+  font-size: 1.2rem;
+}
+.summary-note {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 16px;
+  background: #eef4fa;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+}
+
+
+/* ===================== 11. CONFIRMATION CARD ===================== */
+.confirmation-wrap {
+  display: none; /* revealed by script.js after a booking */
+}
+.confirmation-wrap.show {
+  display: block;
+}
+
+.confirmation-card {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  border-top: 5px solid var(--success);
+  animation: popIn 0.4s ease;
+}
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.confirm-icon {
+  font-size: 3.4rem;
+  margin-bottom: 10px;
+}
+.confirmation-card h2 {
+  color: var(--success);
+  margin-bottom: 8px;
+}
+.confirmation-card > p {
+  color: var(--text-light);
+  margin-bottom: 22px;
+}
+
+/* Grid of booking details shown after confirmation */
+.confirm-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 26px;
+}
+.confirm-details .detail {
+  background: #f5f7fa;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+}
+.confirm-details .detail span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-light);
+}
+.confirm-details .detail strong {
+  color: var(--text);
+  font-size: 1rem;
+}
+.confirmation-card .form-actions {
+  justify-content: center;
+}
+
+
+/* ===================== 12. ADMIN DASHBOARD ===================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  border-left: 5px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.stat-value {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.table-header h2 {
+  color: var(--primary);
+  font-size: 1.3rem;
+}
+.table-tools {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.table-tools input {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  min-width: 240px;
+}
+.table-tools input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Horizontal scroll wrapper keeps the table usable on small screens */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 760px;
+}
+.bookings-table th,
+.bookings-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.bookings-table th {
+  background: #f0f5fa;
+  color: var(--primary);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.bookings-table tbody tr:hover {
+  background: #fafcff;
+}
+
+/* Delete button inside the table */
+.btn-delete {
+  background: transparent;
+  border: 1.5px solid var(--danger);
+  color: var(--danger);
+  border-radius: 50px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+.btn-delete:hover {
+  background: var(--danger);
+  color: var(--white);
+}
+
+/* Small coloured tag for room type in the table */
+.room-tag {
+  display: inline-block;
+  background: #eef4fa;
+  color: var(--primary);
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-light);
+  padding: 40px 20px;
+}
+
+
+/* ===================== 13. FOOTER ===================== */
+.site-footer {
+  background: #0b2b45;
+  color: rgba(255, 255, 255, 0.8);
+  padding-top: 48px;
+  margin-top: 20px;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  padding-bottom: 30px;
+}
+.site-footer h4 {
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.site-footer a {
+  display: block;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 3px 0;
+  transition: var(--transition);
+}
+.site-footer a:hover {
+  color: var(--accent);
+}
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 18px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+
+/* ===================== 14. TOAST NOTIFICATION ===================== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--text);
+  color: var(--white);
+  padding: 14px 22px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: var(--transition);
+  z-index: 999;
+  max-width: 320px;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.toast.success { background: var(--success); }
+.toast.error   { background: var(--danger); }
+
+
+/* ===================== 15. RESPONSIVE (MOBILE) ===================== */
+@media (max-width: 900px) {
+  /* Stack the booking form and its summary */
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Show the hamburger menu and hide the nav by default */
+  .menu-toggle {
+    display: flex;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--white);
+    padding: 12px 20px 20px;
+    box-shadow: var(--shadow-md);
+    gap: 8px;
+    /* Hidden off-screen until toggled */
+    display: none;
+  }
+  .main-nav.open {
+    display: flex;
+  }
+
+  .nav-link {
+    text-align: center;
+  }
+
+  /* Single column forms */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Single column confirmation details */
+  .confirm-details {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 70vh;
+    text-align: center;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .cta-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    width: 100%;
+  }
+  .table-tools input {
+    min-width: 100%;
+  }
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+}
